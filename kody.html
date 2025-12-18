@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vysílačka – kódy</title>
+  <style>
+    :root{
+      --bg:#07070b;
+      --panel:#0e0e16;
+      --panel2:#0b0b12;
+      --text:#e8e8f0;
+      --muted:#a7a7c2;
+      --border:#1f1f33;
+
+      /* fialovo-růžová */
+      --accent:#d946ef;   /* fuchsia */
+      --accent2:#8b5cf6;  /* violet */
+      --shadow: 0 14px 50px rgba(0,0,0,.55);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:
+        radial-gradient(1000px 600px at 18% 10%, rgba(217,70,239,.12), transparent 60%),
+        radial-gradient(900px 520px at 80% 20%, rgba(139,92,246,.12), transparent 60%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    .wrap{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
+    header{
+      display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .title{
+      line-height:1.1;
+      font-size:28px;
+      margin:0;
+      letter-spacing:.2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .subtitle{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    .search{
+      flex:1 1 340px;
+      display:flex;
+      justify-content:flex-end;
+    }
+    .search input{
+      width:min(520px,100%);
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(14,14,22,.75);
+      color:var(--text);
+      outline:none;
+      box-shadow: var(--shadow);
+    }
+    .search input:focus{
+      border-color: rgba(217,70,239,.55);
+      box-shadow: 0 0 0 4px rgba(217,70,239,.12), var(--shadow);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(14,14,22,.92), rgba(10,10,16,.92));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card h2{
+      margin:0;
+      padding:16px 18px 10px;
+      font-size:16px;
+      color:#f3f3ff;
+      letter-spacing:.2px;
+      border-bottom:1px solid rgba(31,31,51,.75);
+      background:
+        radial-gradient(700px 140px at 15% 0%, rgba(217,70,239,.12), transparent 55%),
+        rgba(11,11,18,.55);
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      padding:6px 10px 12px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap:12px;
+      align-items:center;
+      padding:10px 8px;
+      border-radius:14px;
+      margin:4px 6px;
+    }
+    .row:hover{
+      background: rgba(255,255,255,.03);
+    }
+
+    .code{
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing:.3px;
+      color: var(--accent);
+      background: rgba(217,70,239,.10);
+      border:1px solid rgba(217,70,239,.22);
+      padding:7px 10px;
+      border-radius:12px;
+      width:fit-content;
+      min-width:92px;
+      text-align:center;
+    }
+
+    .desc{color:var(--text)}
+    .muted{color:var(--muted)}
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      opacity:.9;
+    }
+
+    @media (max-width:560px){
+      .row{grid-template-columns: 1fr; gap:8px}
+      .code{min-width:auto}
+      header{gap:10px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 class="title">Vysílačka – kódy</h1>
+        <p class="subtitle">Desítkové kódy • Ostatní kódy • Ostatní pojmy</p>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Hledat… (např. 10-52, sirény, radar)" autocomplete="off" />
+      </div>
+    </header>
+
+    <main class="grid" id="content">
+
+      <!-- DESÍTKOVÉ KÓDY -->
+      <section class="card" data-section="desitkove kody">
+        <h2>Desítkové kódy</h2>
+        <div class="list">
+          <div class="row" data-text="10-0 ztracen vizuální kontakt"><div class="code">10-0</div><div class="desc">ztracen vizuální kontakt</div></div>
+          <div class="row" data-text="10-1 změna frekvence"><div class="code">10-1</div><div class="desc">změna frekvence</div></div>
+          <div class="row" data-text="10-2 návrat na stanici"><div class="code">10-2</div><div class="desc">návrat na stanici</div></div>
+          <div class="row" data-text="10-3 ticho na vysílačce"><div class="code">10-3</div><div class="desc">ticho na vysílačce</div></div>
+          <div class="row" data-text="10-4 dobře rozumím"><div class="code">10-4</div><div class="desc">dobře, rozumím</div></div>
+          <div class="row" data-text="10-5 přestávka"><div class="code">10-5</div><div class="desc">přestávka</div></div>
+          <div class="row" data-text="10-6 zaneprázdněn"><div class="code">10-6</div><div class="desc">zaneprázdněn</div></div>
+          <div class="row" data-text="10-7 mimo službu"><div class="code">10-7</div><div class="desc">mimo službu</div></div>
+          <div class="row" data-text="10-8 ve službě"><div class="code">10-8</div><div class="desc">ve službě</div></div>
+          <div class="row" data-text="10-9 opakujte hlášení"><div class="code">10-9</div><div class="desc">opakujte hlášení</div></div>
+          <div class="row" data-text="10-10 napadení bitka"><div class="code">10-10</div><div class="desc">napadení / bitka</div></div>
+          <div class="row" data-text="10-11 traffic stop"><div class="code">10-11</div><div class="desc">traffic stop</div></div>
+          <div class="row" data-text="10-12 samostatná patrola"><div class="code">10-12</div><div class="desc">samostatná patrola</div></div>
+          <div class="row" data-text="10-13 střelba"><div class="code">10-13</div><div class="desc">střelba</div></div>
+          <div class="row" data-text="10-14 prodej drog"><div class="code">10-14</div><div class="desc">prodej drog</div></div>
+          <div class="row" data-text="10-15 převoz osob na stanici"><div class="code">10-15</div><div class="desc">převoz osoby/osob na stanici</div></div>
+          <div class="row" data-text="10-16 krádež vozidla"><div class="code">10-16</div><div class="desc">krádež vozidla</div></div>
+          <div class="row" data-text="10-18 trespassing neoprávněný vstup"><div class="code">10-18</div><div class="desc">neoprávněný vstup na pozemek (trespassing)</div></div>
+          <div class="row" data-text="10-20 lokace"><div class="code">10-20</div><div class="desc">lokace</div></div>
+          <div class="row" data-text="10-22 ignorujte příkaz"><div class="code">10-22</div><div class="desc">ignorujte příkaz</div></div>
+          <div class="row" data-text="10-23 dorazil na místo"><div class="code">10-23</div><div class="desc">dorazil na místo / ke scéně</div></div>
+          <div class="row" data-text="10-27 kontrola řidičského průkazu"><div class="code">10-27</div><div class="desc">kontrola řidičského průkazu</div></div>
+          <div class="row" data-text="10-28 kontrola registrační značky"><div class="code">10-28</div><div class="desc">kontrola registrační značky</div></div>
+          <div class="row" data-text="10-29 ověřit zda je osoba v pátrání"><div class="code">10-29</div><div class="desc">ověřit, zda je osoba v pátrání</div></div>
+          <div class="row" data-text="10-30 hledaná osoba"><div class="code">10-30</div><div class="desc">hledaná osoba</div></div>
+          <div class="row" data-text="10-32 potřeba asistence"><div class="code">10-32</div><div class="desc">potřeba asistence</div></div>
+          <div class="row" data-text="10-41 zahájení patroly"><div class="code">10-41</div><div class="desc">zahájení patroly</div></div>
+          <div class="row" data-text="10-42 ukončení patroly"><div class="code">10-42</div><div class="desc">ukončení patroly</div></div>
+          <div class="row" data-text="10-43 podejte informace"><div class="code">10-43</div><div class="desc">podejte informace</div></div>
+          <div class="row" data-text="10-44 osoba zemřela"><div class="code">10-44</div><div class="desc">osoba zemřela</div></div>
+          <div class="row" data-text="10-50 dopravní nehoda"><div class="code">10-50</div><div class="desc">dopravní nehoda</div></div>
+          <div class="row" data-text="10-51 potřebujeme hasiče"><div class="code">10-51</div><div class="desc">potřebujeme hasiče na místo</div></div>
+          <div class="row" data-text="10-52 potřebujeme záchranku"><div class="code">10-52</div><div class="desc">potřebujeme záchranku na místo</div></div>
+          <div class="row" data-text="10-60 ozbrojený střelnou zbraní"><div class="code">10-60</div><div class="desc">ozbrojený střelnou zbraní</div></div>
+          <div class="row" data-text="10-62 únos"><div class="code">10-62</div><div class="desc">únos</div></div>
+          <div class="row" data-text="10-64 sexuální napadení"><div class="code">10-64</div><div class="desc">sexuální napadení</div></div>
+          <div class="row" data-text="10-66 bezohledný řidič"><div class="code">10-66</div><div class="desc">bezohledný řidič</div></div>
+          <div class="row" data-text="10-68 ozbrojená loupež"><div class="code">10-68</div><div class="desc">ozbrojená loupež</div></div>
+          <div class="row" data-text="10-69 vykrádání domu"><div class="code">10-69</div><div class="desc">vykrádání domu</div></div>
+          <div class="row" data-text="10-70 pěší útěk suspect uniká"><div class="code">10-70</div><div class="desc">pěší útěk před hlídkou (suspect uniká)</div></div>
+          <div class="row" data-text="10-71 dozor na scénu supervisor"><div class="code">10-71</div><div class="desc">dozor na scénu (supervisor)</div></div>
+          <div class="row" data-text="10-80 unikání hlídce"><div class="code">10-80</div><div class="desc">unikání hlídce</div></div>
+          <div class="row" data-text="10-90 napomenutí policajta záchranáře"><div class="code">10-90</div><div class="desc">napomenutí policajta/záchranáře</div></div>
+          <div class="row" data-text="10-95 suspect in custody zajištěný"><div class="code">10-95</div><div class="desc">suspect in custody (zajištěný)</div></div>
+          <div class="row" data-text="10-97 na cestě"><div class="code">10-97</div><div class="desc">na cestě</div></div>
+          <div class="row" data-text="10-98 pokračuji v hlídce"><div class="code">10-98</div><div class="desc">pokračuji v hlídce</div></div>
+          <div class="row" data-text="10-99 officer v nouzi panic button"><div class="code">10-99</div><div class="desc">officer v nouzi (panic button)</div></div>
+        </div>
+      </section>
+
+      <!-- OSTATNÍ KÓDY -->
+      <section class="card" data-section="ostatni kody">
+        <h2>Ostatní kódy</h2>
+        <div class="list">
+          <div class="row" data-text="Kód 0 suspect odletěl z města pád hry"><div class="code">Kód 0</div><div class="desc">suspect odletěl z města (pád hry)</div></div>
+          <div class="row" data-text="Kód 1 bez majáků bez sirén"><div class="code">Kód 1</div><div class="desc">bez majáků, bez sirén</div></div>
+          <div class="row" data-text="Kód 2 majáky křižovatka přehouknout zpomalit"><div class="code">Kód 2</div><div class="desc">majáky (křižovatka „přehouknout“, zpomalit)</div></div>
+          <div class="row" data-text="Kód 3 majáky sirény křižovatka zpomalit"><div class="code">Kód 3</div><div class="desc">majáky + sirény (křižovatka zpomalit)</div></div>
+          <div class="row" data-text="Kód 4 situace pod kontrolou"><div class="code">Kód 4</div><div class="desc">situace pod kontrolou</div></div>
+          <div class="row" data-text="Kód 5 felony stop"><div class="code">Kód 5</div><div class="desc">felony stop</div></div>
+          <div class="row" data-text="Kód 6 dorazil na místo vyšetřování"><div class="code">Kód 6</div><div class="desc">dorazil na místo, officer zahajuje vyšetřování</div></div>
+          <div class="row" data-text="Kód 11 potřeba speciálních jednotek SWAT SRT"><div class="code">Kód 11</div><div class="desc">potřeba speciálních jednotek (S.W.A.T., S.R.T.)</div></div>
+          <div class="row" data-text="Kód 12 falešný poplach"><div class="code">Kód 12</div><div class="desc">falešný poplach</div></div>
+          <div class="row" data-text="Kód 1000 pád letadla"><div class="code">Kód 1000</div><div class="desc">pád letadla</div></div>
+          <div class="row" data-text="509 officer jako rukojmí"><div class="code">509</div><div class="desc">officer jako rukojmí</div></div>
+          <div class="row" data-text="Signál 11 měření úseku radarem"><div class="code">Signál 11</div><div class="desc">měření úseku radarem</div></div>
+          <div class="row" data-text="Signál 60 zátah na drogy"><div class="code">Signál 60</div><div class="desc">zátah na drogy</div></div>
+          <div class="row" data-text="Signál 100 zastavení provozu mimo státní složky"><div class="code">Signál 100</div><div class="desc">zastavení provozu (mimo státní složky)</div></div>
+        </div>
+      </section>
+
+      <!-- OSTATNÍ POJMY -->
+      <section class="card" data-section="ostatni pojmy">
+        <h2>Ostatní pojmy</h2>
+        <div class="list">
+          <div class="row" data-text="RADIO CHECK zkouška vysílačky"><div class="code">RADIO CHECK</div><div class="desc">zkouška vysílačky, jestli funguje</div></div>
+          <div class="row" data-text="CHECK-IN připojení na vysílačku"><div class="code">CHECK-IN</div><div class="desc">připojení na vysílačku</div></div>
+          <div class="row" data-text="E.T.A. odhadovaný čas příjezdu"><div class="code">E.T.A.</div><div class="desc">odhadovaný čas příjezdu (Estimated Time of Arrival)</div></div>
+          <div class="row" data-text="HOLD FIRE nezačínat střelbu"><div class="code">HOLD FIRE</div><div class="desc">příkaz nezačínat střelbu</div></div>
+          <div class="row" data-text="CEASE FIRE zastavit střelbu"><div class="code">CEASE FIRE</div><div class="desc">příkaz zastavit střelbu</div></div>
+          <div class="row" data-text="SHOTS FIRED střelba účast"><div class="code">SHOTS FIRED</div><div class="desc">střelba, které jste účastníkem</div></div>
+          <div class="row" data-text="ADAM-CHECK dotaz na aktivní dvoučlenné hlídky"><div class="code">ADAM-CHECK</div><div class="desc">dotaz na aktivní dvoučlenné hlídky</div></div>
+          <div class="row" data-text="UNION-CHECK dotaz na aktivní trojčlenné hlídky"><div class="code">UNION-CHECK</div><div class="desc">dotaz na aktivní trojčlenné hlídky</div></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="muted">
+      Tip: napiš do hledání třeba „sirény“, „záchranku“ nebo „10-52“.
+    </footer>
+  </div>
+
+  <script>
+    const q = document.getElementById("q");
+    const rows = [...document.querySelectorAll(".row")];
+    const sections = [...document.querySelectorAll("section.card")];
+
+    function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+    q.addEventListener("input", () => {
+      const needle = norm(q.value.trim());
+      let anyShownInSection = new Map(sections.map(s => [s, 0]));
+
+      rows.forEach(r => {
+        const hay = norm(r.getAttribute("data-text"));
+        const show = !needle || hay.includes(needle);
+        r.style.display = show ? "" : "none";
+        if (show) {
+          const sec = r.closest("section.card");
+          anyShownInSection.set(sec, (anyShownInSection.get(sec) || 0) + 1);
+        }
+      });
+
+      sections.forEach(sec => {
+        sec.style.display = (anyShownInSection.get(sec) || 0) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
